@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POOD™ — Don't Question It. Just Adopt It.</title>
+  <meta name="description" content="POOD™ — the chicken broccoli plush. Not a chicken. Not a broccoli. Just Pood.">
+  <meta name="claude:search" content="A playful one-page demo storefront for Pood, a green chicken plush with broccoli hair. Visitors scroll through product details, pros, cons, sample reviews and an adopt button, and can play with a mood detector, a random fact generator, a do-not-press button and hidden easter eggs. Pastel green and cream Korean character-shop look with rounded cards. Also a landing page, product page, or mock e-commerce site.">
+  <meta name="theme-color" content="#C5E8A5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%A6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reusable SVG decorations -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="broc" viewBox="0 0 64 72">
+      <path d="M27 40 L24 68 Q32 72 40 68 L37 40 Z" fill="#A8D879" stroke="#477A42" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="18" cy="30" r="13" fill="#477A42"/>
+      <circle cx="46" cy="30" r="13" fill="#477A42"/>
+      <circle cx="32" cy="18" r="15" fill="#477A42"/>
+      <circle cx="32" cy="36" r="12" fill="#477A42"/>
+      <circle cx="26" cy="15" r="4" fill="#A8D879" opacity=".55"/>
+      <circle cx="14" cy="26" r="3" fill="#A8D879" opacity=".5"/>
+      <circle cx="44" cy="24" r="3.5" fill="#A8D879" opacity=".5"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 40 40">
+      <path d="M4 36 C4 14 18 4 36 4 C36 24 24 36 4 36 Z" fill="#A8D879" stroke="#477A42" stroke-width="2"/>
+      <path d="M6 34 L30 10" stroke="#477A42" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sparkle" viewBox="0 0 24 24">
+      <path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0 Z" fill="#F5A15D"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Loader -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <svg class="loader__broc" aria-hidden="true"><use href="#broc"/></svg>
+  <p class="loader__msg" id="loaderMsg">Growing broccoli…</p>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Announcement -->
+<div class="ticker" aria-label="Announcement">
+  <div class="ticker__track">
+    <span>📢 BREAKING: POOD HAS ENTERED THE MARKET. HUMANITY IS NOT READY.</span>
+    <span>📢 BREAKING: POOD HAS ENTERED THE MARKET. HUMANITY IS NOT READY.</span>
+    <span>📢 BREAKING: POOD HAS ENTERED THE MARKET. HUMANITY IS NOT READY.</span>
+    <span>📢 BREAKING: POOD HAS ENTERED THE MARKET. HUMANITY IS NOT READY.</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <button class="logo" id="logo" type="button" aria-label="POOD home (psst, try clicking 5 times)">
+      <svg class="logo__mark" aria-hidden="true"><use href="#broc"/></svg>
+      <span>POOD<sup>™</sup></span>
+    </button>
+    <nav aria-label="Primary">
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#home" class="nav__link">Home</a></li>
+        <li><a href="#details" class="nav__link">Details</a></li>
+        <li><a href="#pros" class="nav__link">Pros</a></li>
+        <li><a href="#cons" class="nav__link">Cons</a></li>
+        <li><a href="#reviews" class="nav__link">Reviews</a></li>
+        <li><a href="#buy" class="nav__link">Buy</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#buy" class="btn btn--orange btn--sm nav__cta">ADOPT POOD</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. HOME -->
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <svg class="float f1" aria-hidden="true"><use href="#broc"/></svg>
+        <svg class="float f3" aria-hidden="true"><use href="#leaf"/></svg>
+    <svg class="float f4" aria-hidden="true"><use href="#broc"/></svg>
+    
+    <div class="container hero__grid">
+      <div class="hero__copy reveal">
+        <span class="badge">★ THE ORIGINAL POOD™</span>
+        <h1 id="hero-title" class="hero__title">
+          <span>NOT A CHICKEN.</span>
+          <span>NOT A BROCCOLI.</span>
+          <span class="hl">JUST POOD.</span>
+        </h1>
+        <p class="hero__sub">Unnecessary for your life. Essential for your heart.</p>
+        <div class="hero__ctas">
+          <a href="#details" class="btn btn--forest">MEET POOD</a>
+          <a href="#buy" class="btn btn--ghost">ADOPT NOW →</a>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal">
+        <div class="hero__blob" aria-hidden="true"></div>
+        <figure class="hero__frame">
+          <button class="pood-btn" id="heroPood" type="button" aria-label="Poke Pood">
+            <img src="assets/pood-front.jpg" alt="Pood, a round light-green plush chicken with fluffy broccoli hair, big eyes, tiny orange beak and orange feet" width="1100" height="1188" fetchpriority="high">
+          </button>
+          <div class="speech" id="speech" aria-live="polite"></div>
+        </figure>
+        <div class="sticker sticker--a">100% BROCCOLI ENERGY</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature E: corporate stats -->
+  <section class="dash" aria-label="POOD Corporation statistics">
+    <div class="container">
+      <div class="dash__head">
+        <span class="live"><i></i> LIVE · POOD CORP. STATS</span>
+      </div>
+      <div class="dash__grid">
+        <div class="stat"><b><span class="count" data-to="999">0</span>+</b><small>Pood-related incidents</small></div>
+        <div class="stat"><b><span class="count" data-to="100">0</span>%</b><small>Unnecessary cuteness</small></div>
+        <div class="stat"><b><span class="count" data-to="0">0</span>%</b><small>Scientific explanation</small></div>
+        <div class="stat"><b><span class="count" data-to="1">0</span></b><small>Extremely confused chicken</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DETAILS -->
+  <section class="section" id="details" aria-labelledby="details-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">02 · PRODUCT DETAILS</span>
+        <h2 id="details-title">SCIENTISTS ARE STILL CONFUSED.</h2>
+        <p>Let's pretend we understand what Pood actually is.</p>
+      </header>
+
+      <div class="details__grid">
+        <figure class="details__photo reveal">
+          <img src="assets/pood-side.jpg" alt="Side view of Pood the plush, showing its round green body, broccoli hair, wing and orange feet" width="900" height="1190" loading="lazy">
+          <figcaption>Specimen in natural habitat.</figcaption>
+        </figure>
+
+        <div class="spec reveal">
+          <div class="spec__card spec__card--id">
+            <span class="mono muted">SPECIMEN FILE #0001</span>
+            <h3>Pood <span class="thai">ปูด</span></h3>
+                        <div class="swatches" aria-label="Colors: light green, dark green and orange">
+              <i style="background:#C5E8A5"></i><i style="background:#477A42"></i><i style="background:#F5A15D"></i>
+              
+            </div>
+          </div>
+          <dl class="spec__list">
+            <div><dt>Species</dt><dd><span class="redact">Classified.</span></dd></div>
+            <div><dt>Hair</dt><dd>100% Broccoli Energy</dd></div>
+            <div><dt>Age</dt><dd><span class="redact">Classified Information</span></dd></div>
+            <div><dt>Height</dt><dd>Depends on the Situation</dd></div>
+            <div><dt>IQ</dt><dd class="mono">404 Not Found</dd></div>
+            <div><dt>Special Ability</dt><dd>Staring</dd></div>
+            <div class="wide hot"><dt>Current Mission</dt><dd>World domination (via cuteness)</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend reveal">
+        <div class="legend__head">
+                    <h3>THE LEGEND OF POOD</h3>
+        </div>
+        <ol class="timeline">
+          <li><span class="tl__n">1</span><div><h4>Found in a broccoli field.</h4></div></li>
+          <li><span class="tl__n">2</span><div><h4>Mistaken for a vegetable.</h4></div></li>
+          <li><span class="tl__n">3</span><div><h4>It blinked. Researchers resigned.</h4></div></li>
+          <li class="tl__end"><span class="tl__n">∞</span><div><h4>Pood knows what Pood wants.</h4></div></li>
+        </ol>
+      </div>
+
+      <!-- Pood Lab -->
+      <div class="lab reveal" aria-labelledby="lab-title">
+        <div class="lab__head">
+                    <h3 id="lab-title">Pood Lab</h3>
+        </div>
+        <div class="lab__grid">
+          <article class="tool">
+            <h4>Pood Mood Detector™</h4>
+            <div class="tool__out mood" id="moodOut" aria-live="polite">
+              <span class="mood__emoji">❔</span>
+              <strong class="mood__name">Mood unknown</strong>
+              
+            </div>
+            <button class="btn btn--forest btn--block" id="moodBtn" type="button">CHECK POOD'S MOOD</button>
+          </article>
+
+          <article class="tool">
+            <h4>Useless Facts</h4>
+            <div class="tool__out fact" id="factOut" aria-live="polite">
+              <span class="fact__n mono">FACT #000</span>
+              <p class="fact__text">Press for a fact.</p>
+            </div>
+            <button class="btn btn--forest btn--block" id="factBtn" type="button">GENERATE FACT</button>
+          </article>
+
+          <article class="tool tool--danger">
+            <h4>Do Not Press</h4>
+            <div class="danger">
+              <button class="dnp" id="dnpBtn" type="button"><span>DO NOT<br>PRESS</span></button>
+            </div>
+            <p class="mono tiny center" id="dnpCount">Pressed: 0</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROS -->
+  <section class="section section--green" id="pros" aria-labelledby="pros-title">
+    <svg class="float f6" aria-hidden="true"><use href="#leaf"/></svg>
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">03 · PROS</span>
+        <h2 id="pros-title">WHY POOD IS BETTER THAN YOUR EX.</h2>
+        <p>We conducted absolutely no research, but the results are obvious.</p>
+      </header>
+      <div class="pros">
+        <article class="pro reveal"><span class="pro__icon">🥺</span><span class="pro__n mono">01</span><h3>Unmatched Cuteness</h3><p>Unverified. Undeniable.</p></article>
+        <article class="pro reveal"><span class="pro__icon">🫂</span><span class="pro__n mono">02</span><h3>Emotional Support</h3><p>Judges silently. Never interrupts.</p></article>
+        <article class="pro reveal"><span class="pro__icon">🛋️</span><span class="pro__n mono">03</span><h3>Room Decoration</h3><p>+1 broccoli per room.</p></article>
+        <article class="pro reveal"><span class="pro__icon">🎁</span><span class="pro__n mono">04</span><h3>Perfect Gift</h3><p>For people with questionable taste.</p></article>
+        <article class="pro reveal"><span class="pro__icon">👂</span><span class="pro__n mono">05</span><h3>Excellent Listener</h3><p>Just stares.</p></article>
+        <article class="pro reveal"><span class="pro__icon">✨</span><span class="pro__n mono">06</span><h3>Unique Personality</h3><p>One of one.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONS -->
+  <section class="section section--cons" id="cons" aria-labelledby="cons-title">
+    <div class="tape" aria-hidden="true"><span>CAUTION · POOD · CAUTION · POOD · CAUTION · POOD · CAUTION · POOD · CAUTION · POOD · CAUTION · POOD · CAUTION · POOD ·</span></div>
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">04 · CONS</span>
+        <h2 id="cons-title">WE TRIED FINDING PROBLEMS. POOD DISAGREED.</h2>
+        <p>Unfortunately, even perfection has consequences.</p>
+      </header>
+      <div class="cons__grid">
+        <ul class="cons reveal">
+          <li><span>⚠</span>Too cute to ignore.</li>
+          <li><span>⚠</span>Takes over your bed.</li>
+          <li><span>⚠</span>Cannot pay rent.</li>
+          <li><span>⚠</span>Judges you at 3 AM.</li>
+          <li><span>⚠</span>Solves zero problems.</li>
+          <li><span>⚠</span>Broccoli thoughts. Constantly.</li>
+        </ul>
+        <aside class="warn reveal" role="note">
+          <div class="warn__sign" aria-hidden="true">!</div>
+          <p class="warn__text">WARNING: ADOPTING POOD MAY RESULT IN <span>PERMANENT HAPPINESS.</span></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. REVIEWS -->
+  <section class="section" id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">05 · REVIEWS</span>
+        <h2 id="reviews-title">THE PUBLIC HAS SPOKEN. MOSTLY CONFUSED.</h2>
+        <p><span class="pill">SAMPLE REVIEWS</span> Fictional, not verified.</p>
+      </header>
+      <div class="reviews">
+        <article class="review reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Can't sleep without Pood now."</blockquote>
+          <footer><span class="avatar">M</span><div><b>March</b><small>Pood Enthusiast</small></div><span class="tag">Sample</span></footer>
+        </article>
+        <article class="review reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Bought a plush. Joined a cult."</blockquote>
+          <footer><span class="avatar">P</span><div><b>Phum</b><small>Financially Questionable</small></div><span class="tag">Sample</span></footer>
+        </article>
+        <article class="review reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"My life changed. Pood is involved."</blockquote>
+          <footer><span class="avatar">J</span><div><b>Jai</b><small>Still Processing</small></div><span class="tag">Sample</span></footer>
+        </article>
+        <aside class="rstats reveal" aria-label="Review statistics">
+          <h3 class="mono">REVIEW ANALYTICS</h3>
+          <div class="bar"><span>Happiness</span><b>100%</b><i><em data-w="100"></em></i></div>
+          <div class="bar"><span>Confusion</span><b>999%</b><i class="over"><em data-w="100"></em></i></div>
+          <div class="bar"><span>Broccoli Energy</span><b>Unlimited</b><i><em data-w="100" class="inf"></em></i></div>
+          <div class="bar"><span>Scientific Accuracy</span><b>0%</b><i><em data-w="0"></em></i></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BUY -->
+  <section class="section section--forest" id="buy" aria-labelledby="buy-title">
+    <div class="promo" aria-hidden="true">
+      <div class="promo__track">
+        <span>BUY POOD BEFORE POOD BUYS YOU.</span><span>✦</span>
+        <span>NO REFUNDS ON EMOTIONAL ATTACHMENT.</span><span>✦</span>
+        <span>BUY POOD BEFORE POOD BUYS YOU.</span><span>✦</span>
+        <span>NO REFUNDS ON EMOTIONAL ATTACHMENT.</span><span>✦</span>
+        <span>BUY POOD BEFORE POOD BUYS YOU.</span><span>✦</span>
+        <span>NO REFUNDS ON EMOTIONAL ATTACHMENT.</span><span>✦</span>
+      </div>
+    </div>
+    <div class="container">
+      <header class="sec-head sec-head--light reveal">
+        <span class="eyebrow">06 · BUY</span>
+        <h2 id="buy-title">YOUR LIFE IS MISSING SOMETHING.</h2>
+        <p>That something is probably Pood.</p>
+      </header>
+
+      <div class="product reveal">
+        <div class="product__media">
+          <span class="stock">🔥 LIMITED STOCK! <small>(We have no idea how many are left.)</small></span>
+          <img src="assets/pood-front.jpg" alt="Pood the chicken broccoli plush, front view" width="1100" height="1188" loading="lazy">
+        </div>
+        <div class="product__info">
+                    <h3>Pood — Chicken Broccoli Plush</h3>
+          <div class="price"><b>THB XXX</b></div>
+          <p>One round chicken. Broccoli hair. No explanation.</p>
+          <div class="buyrow">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+              <output id="qty" aria-live="polite">1</output>
+              <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn btn--orange btn--lg" id="adoptBtn" type="button">ADOPT POOD</button>
+          </div>
+          <p class="tiny muted" id="qtyNote"></p>
+          <p class="tiny muted">Demo only. No payment taken.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">07 · CONTACT</span>
+        <h2 id="contact-title">NEED HELP? POOD IS CURRENTLY UNAVAILABLE.</h2>
+        <p>Our humans will try.</p>
+      </header>
+      <div class="contact">
+        <div class="contact__info reveal">
+          <div class="cinfo"><span>✉️</span><div><small>Email (placeholder)</small><a href="mailto:hello@pood.example">hello@pood.example</a></div></div>
+          <div class="cinfo"><span>📷</span><div><small>Instagram (placeholder)</small><a href="#contact" data-placeholder>@pood.official</a></div></div>
+          <div class="socials" aria-label="Social media (placeholders)">
+            <a href="#contact" data-placeholder aria-label="Instagram (placeholder)">IG</a>
+            <a href="#contact" data-placeholder aria-label="TikTok (placeholder)">TT</a>
+            <a href="#contact" data-placeholder aria-label="X (placeholder)">X</a>
+            <a href="#contact" data-placeholder aria-label="Facebook (placeholder)">FB</a>
+            <a href="#contact" data-placeholder aria-label="LINE (placeholder)">LINE</a>
+          </div>
+          <p class="tiny muted" id="phMsg" aria-live="polite"></p>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="cName">Name</label>
+            <input id="cName" name="name" type="text" autocomplete="name" placeholder="Your human name" required>
+          </div>
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" name="message" rows="4" placeholder="Dear Pood…" required></textarea>
+          </div>
+          <p class="form__err" id="formErr" aria-live="assertive"></p>
+          <button class="btn btn--forest btn--block" type="submit" id="formBtn">SEND TO POOD</button>
+          <div class="form__ok" id="formOk" hidden aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__slogan">POOD™ — DON'T QUESTION IT. JUST ADOPT IT.</p>
+    <p class="mono tiny">© 2026 POOD CORPORATION. ALL BROCCOLI RIGHTS RESERVED.</p>
+    <p class="tiny footer__disc">POOD is a fictional brand. Any resemblance to poultry or vegetables is intentional.</p>
+    <button class="tinybroc" id="tinyBroc" type="button" aria-label="A suspiciously small broccoli"><svg aria-hidden="true"><use href="#broc"/></svg></button>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <div class="modal__art" id="modalArt" aria-hidden="true"></div>
+    <h2 id="modalTitle"></h2>
+    <div class="modal__body" id="modalBody"></div>
+    <div class="qr" id="modalQr" hidden>
+      <img src="assets/pood-qr.svg" alt="QR code linking to the Pood adoption video" width="200" height="200">
+      <p><strong>Scan to complete your adoption ritual</strong></p>
+      <a href="https://youtu.be/P1VI7Wd6W1M?si=4k375OFaYdlT7NM_" target="_blank" rel="noopener">or tap here to open it</a>
+    </div>
+    <button class="btn btn--orange btn--block" type="button" id="modalOk" data-close>OK</button>
+  </div>
+</div>
+
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="rain" id="rain" aria-hidden="true"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
